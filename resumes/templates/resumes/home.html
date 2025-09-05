@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4 text-center">
+  <h2 class="mb-3">Welcome to Resume Analyzer</h2>
+  <p class="lead">Your simple HR tool to upload, parse, and manage resumes.</p>
+  
+  <div class="row mt-4">
+    <div class="col-md-4 offset-md-4">
+      <div class="card bg-light shadow-sm p-3">
+        <h4>Total Resumes</h4>
+        <p class="display-6">{{ stats.total_resumes }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex justify-content-center gap-3">
+    <a href="{% url 'upload_resume' %}" class="btn btn-primary btn-lg">Upload Resume</a>
+    <a href="{% url 'resume_list' %}" class="btn btn-outline-dark btn-lg">View Resumes</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-success btn-lg">Go to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

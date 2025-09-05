@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">{{ resume.name }}</h2>
+  <p><strong>Email:</strong> {{ resume.email }}</p>
+  <p><strong>Phone:</strong> {{ resume.phone }}</p>
+
+  <!-- Skills Section -->
+  <h3 class="mt-4">Skills</h3>
+  <div class="mb-3">
+    {% if resume.skills %}
+      {% for skill in resume.skills|split:"," %}
+        <span class="badge bg-primary me-1 mb-1">{{ skill }}</span>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">No skills found</p>
+    {% endif %}
+  </div>
+
+  <!-- Experience Section -->
+  <h3 class="mt-4">Experience</h3>
+  {% if resume.experience %}
+    <ul class="list-group mb-3">
+      <li class="list-group-item">{{ resume.experience }}</li>
+    </ul>
+  {% else %}
+    <p class="text-muted">No experience details available.</p>
+  {% endif %}
+
+  <!-- Education Section -->
+  <h3 class="mt-4">Education</h3>
+  {% if resume.education %}
+    <ul class="list-group mb-3">
+      <li class="list-group-item">{{ resume.education }}</li>
+    </ul>
+  {% else %}
+    <p class="text-muted">No education details available.</p>
+  {% endif %}
+
+  <!-- Projects Section -->
+  <h3 class="mt-4">Projects</h3>
+  {% if resume.projects %}
+    <ul class="list-group mb-3">
+      {% for project in resume.projects %}
+        <li class="list-group-item">{{ project }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No projects found.</p>
+  {% endif %}
+</div>
+{% endblock %}

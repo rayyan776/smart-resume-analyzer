@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Uploaded Resumes</h2>
+
+  <!-- 🔎 Search Form -->
+  <form method="get" class="d-flex mb-3">
+    <input 
+      type="text" 
+      name="q" 
+      class="form-control me-2" 
+      placeholder="Search by name, email, skills..." 
+      value="{{ query }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if query %}
+      <a href="{% url 'resume_list' %}" class="btn btn-secondary ms-2">Reset</a>
+    {% endif %}
+  </form>
+
+  <table class="table table-striped table-bordered shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Skills</th>
+        <th>Uploaded At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in resumes %}
+      <tr>
+        <!-- Name links to detail page -->
+        <td><a href="{% url 'resume_detail' r.pk %}">{{ r.name }}</a></td>
+        <td>{{ r.email }}</td>
+        <td>{{ r.phone }}</td>
+        <td>
+          <!-- Tooltip for full skills -->
+          <span 
+            data-bs-toggle="tooltip" 
+            data-bs-placement="top"
+            title="{{ r.skills }}">
+            {{ r.skills|truncatewords:8 }}{% if r.skills|length > 50 %}…{% endif %}
+          </span>
+        </td>
+        <td>{{ r.uploaded_at }}</td>
+        <td>
+          <a href="{% url 'delete_resume' r.pk %}" 
+             class="btn btn-sm btn-danger"
+             onclick="return confirm('Are you sure you want to delete this resume?');">
+            Delete
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-center">No resumes uploaded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- ✅ Pagination -->
+  {% if resumes.has_other_pages %}
+  <nav>
+    <ul class="pagination justify-content-center">
+      {% if resumes.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?q={{ query }}&page={{ resumes.previous_page_number }}">Previous</a>
+        </li>
+      {% endif %}
+
+      <li class="page-item active">
+        <span class="page-link">{{ resumes.number }}</span>
+      </li>
+
+      {% if resumes.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?q={{ query }}&page={{ resumes.next_page_number }}">Next</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Enable Bootstrap tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">HR Dashboard</h2>
+
+  <!-- Quick Stats -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h5>Total Resumes</h5>
+        <p class="display-6">{{ stats.total_resumes }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h5>Unique Skills</h5>
+        <p class="display-6">{{ stats.unique_skills }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h5>Education Records</h5>
+        <p class="display-6">{{ stats.education_count }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h5>Last Upload</h5>
+        <p class="fw-bold">{{ stats.last_upload|default:"—" }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Resume Shortcut -->
+  <div class="mb-4">
+    <a href="{% url 'upload_resume' %}" class="btn btn-primary">+ Upload New Resume</a>
+  </div>
+
+  <!-- Requirements Form -->
+  <div class="card shadow-sm p-4 mb-4">
+    <h4>Find Candidates</h4>
+    <form method="get" action="{% url 'dashboard' %}">
+      <div class="mb-3">
+        <label class="form-label">Required Skills (comma-separated)</label>
+        <input type="text" name="skills" class="form-control" placeholder="Python, SQL, AWS" value="{{ request.GET.skills }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Education Keywords</label>
+        <input type="text" name="education" class="form-control" placeholder="B.Tech, MBA" value="{{ request.GET.education }}">
+      </div>
+      <button type="submit" class="btn btn-success">Search</button>
+    </form>
+  </div>
+
+  <!-- Search Results -->
+  {% if results %}
+    <h4>Matching Candidates</h4>
+    <table class="table table-striped shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Match %</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td><a href="{% url 'resume_detail' r.resume.pk %}">{{ r.resume.name }}</a></td>
+          <td>{{ r.resume.email }}</td>
+          <td><strong>{{ r.score }}%</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}
